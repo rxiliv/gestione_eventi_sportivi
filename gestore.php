@@ -22,10 +22,17 @@
 
     # Passo 3
     $durate_medie = [];
-
-    foreach ($riepilogo as $sport => $dati) {
-        $durate_medie[$sport] = round($dati["minuti_totali"] / $dati["numero_sessioni"], 2);
+    foreach ($riepilogo as $disciplina => $dati) {
+        $durate_medie[$disciplina] = round($dati["minuti_totali"] / $dati["numero_sessioni"], 2);
     }
+
+    # Passo 5
+    $riepilogo_totale = [];
+    foreach ($riepilogo as $disciplina) {
+        $riepilogo_totale["minuti_totali"] += $disciplina["minuti_totali"];
+        $riepilogo_totale["numero_sessioni"] += $disciplina["numero_sessioni"];
+    }
+    $riepilogo_totale["durata_media"] = round($riepilogo_totale["minuti_totali"] / $riepilogo_totale["numero_sessioni"], 2);
 ?>
 
 <!DOCTYPE html>
@@ -38,6 +45,7 @@
 <body>
     <h1> Report Finale degli Allenamenti </h1>
 
+    <!-- Passo 4 -->
     <table>
         <thead>
             <tr>
@@ -49,15 +57,25 @@
         </thead>
 
         <tbody>
-            <?php foreach($riepilogo as $sport => $dati): ?>
+            <?php foreach($riepilogo as $disciplina => $dati): ?>
                 <tr>
-                    <th> <?= $sport ?> </th>
-                    <th> <?= $dati["minuti_totali"] ?> </th>
-                    <th> <?= $dati["numero_sessioni"] ?> </th>
-                    <th> <?= $durate_medie[$sport] ?> </th>
+                    <td> <?= $disciplina ?> </td>
+                    <td> <?= $dati["minuti_totali"] ?> </td>
+                    <td> <?= $dati["numero_sessioni"] ?> </td>
+                    <td> <?= $durate_medie[$disciplina] ?> </td>
                 </tr>
             <?php endforeach; ?>
         </tbody>
+
+            <!-- Passo 5 -->
+        <tfoot>
+            <tr>
+                <td> Totale </td>
+                <td> <?= $riepilogo_totale["minuti_totali"] ?> </td>
+                <td> <?= $riepilogo_totale["numero_sessioni"] ?> </td>
+                <td> <?= $riepilogo_totale["durata_media"] ?> </td>
+            </tr>
+        </tfoot>
     </table>
 </body>
 </html>
