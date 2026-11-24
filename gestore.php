@@ -19,5 +19,14 @@
         $riepilogo[$allenamento["disciplina"]]["minuti_totali"] += $allenamento["minuti"];
         $riepilogo[$allenamento["disciplina"]]["numero_sessioni"]++;
     }
+
+    # Passo 3
+    $durata_totale = 0;
+    $totale_sessioni = 0;
+    foreach ($riepilogo as $sport) {
+        $durata_totale += $sport["minuti_totali"];
+        $totale_sessioni += $sport["numero_sessioni"];
+    }
+    $durata_media = $durata_totale / $totale_sessioni;
 ?>
 
