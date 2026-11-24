@@ -27,6 +27,40 @@
         $durata_totale += $sport["minuti_totali"];
         $totale_sessioni += $sport["numero_sessioni"];
     }
-    $durata_media = $durata_totale / $totale_sessioni;
+    $durata_media = round($durata_totale / $totale_sessioni, 2);
 ?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Gestione Eventi Sportivi </title>
+</head>
+<body>
+    <h1> Report Finale degli Allenamenti </h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th> Disciplina </th>
+                <th> Minuti Totali </th>
+                <th> Numero Sessioni </th>
+                <th> Durata Media (min) </th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <?php foreach($riepilogo as $sport => $dati): ?>
+                <tr>
+                    <th> <?= $sport ?> </th>
+                    <th> <?= $dati["minuti_totali"] ?> </th>
+                    <th> <?= $dati["numero_sessioni"] ?> </th>
+                    <th> <?=  ?> </th>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+</body>
+</html>
 
