@@ -8,5 +8,16 @@
         ["disciplina" => "Nuoto", "atleta" => "Marco Rossi", "minuti" => 60],
         ["disciplina" => "Corsa", "atleta" => "Giulia Gialli", "minuti" => 40],
     ];
+
+    # Passo 2
+    $riepilogo = [];
+    foreach ($allenamenti as $allenamento) {
+        if (!array_key_exists($allenamento["disciplina"], $riepilogo)) {
+            $riepilogo[$allenamento["disciplina"]] = ["minuti_totali" => 0, "numero_sessioni" => 0];
+        }
+
+        $riepilogo[$allenamento["disciplina"]]["minuti_totali"] += $allenamento["minuti"];
+        $riepilogo[$allenamento["disciplina"]]["numero_sessioni"]++;
+    }
 ?>
 
