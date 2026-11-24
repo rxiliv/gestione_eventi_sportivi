@@ -21,13 +21,11 @@
     }
 
     # Passo 3
-    $durata_totale = 0;
-    $totale_sessioni = 0;
-    foreach ($riepilogo as $sport) {
-        $durata_totale += $sport["minuti_totali"];
-        $totale_sessioni += $sport["numero_sessioni"];
+    $durate_medie = [];
+
+    foreach ($riepilogo as $sport => $dati) {
+        $durate_medie[$sport] = round($dati["minuti_totali"] / $dati["numero_sessioni"], 2);
     }
-    $durata_media = round($durata_totale / $totale_sessioni, 2);
 ?>
 
 <!DOCTYPE html>
@@ -56,7 +54,7 @@
                     <th> <?= $sport ?> </th>
                     <th> <?= $dati["minuti_totali"] ?> </th>
                     <th> <?= $dati["numero_sessioni"] ?> </th>
-                    <th> <?=  ?> </th>
+                    <th> <?= $durate_medie[$sport] ?> </th>
                 </tr>
             <?php endforeach; ?>
         </tbody>
